@@ -33,10 +33,9 @@ void i18n
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
     lng: 'en',
-    detection: { caches: [] },
+    detection: { caches: [], convertDetectedLanguage: (lng) => lng.split('-')[0] },
     fallbackLng: 'en',
     supportedLngs: Object.keys(resources),
-    nonExplicitSupportedLngs: true,
     debug: import.meta.env.MODE === 'development',
     resources,
     interpolation: {

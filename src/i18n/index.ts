@@ -18,27 +18,36 @@ export const resources = {
   }
 };
 
+const languageDetector = new LanguageDetector();
+
 void i18n
   // load translation using http -> see /public/locales (i.e. https://github.com/i18next/react-i18next/tree/master/example/react/public/locales)
   // learn more: https://github.com/i18next/i18next-http-backend
   // want your translations to be loaded from a professional CDN? => https://github.com/locize/react-tutorial#step-2---use-the-locize-cdn
   // detect user language
   // learn more: https://github.com/i18next/i18next-browser-languageDetector
-  .use(LanguageDetector)
+  .use(languageDetector)
   // pass the i18n instance to react-i18next.
   .use(initReactI18next)
   // init i18next
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
-    lng: undefined,
+    lng: 'en',
+    detection: { caches: [] },
     fallbackLng: 'en',
     supportedLngs: Object.keys(resources),
+    nonExplicitSupportedLngs: true,
     debug: import.meta.env.MODE === 'development',
     resources,
     interpolation: {
       escapeValue: false // not needed for react as it escapes by default
     }
   });
+
+export const applyPreferredLanguage = () => {
+  i18n.on('languageChanged', (lng) => languageDetector.cacheUserLanguage(lng, ['localStorage']));
+  return i18n.changeLanguage();
+};
 
 // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
 export type Locale = 'en' | 'ja' | string;

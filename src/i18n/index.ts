@@ -43,9 +43,9 @@ void i18n
     }
   });
 
-export const applyPreferredLanguage = () => {
+export const applyPreferredLanguage = async () => {
+  await i18n.changeLanguage();
   i18n.on('languageChanged', (lng) => languageDetector.cacheUserLanguage(lng, ['localStorage']));
-  return i18n.changeLanguage();
 };
 
 // eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents

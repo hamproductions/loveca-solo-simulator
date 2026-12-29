@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaCheck, FaChevronDown } from 'react-icons/fa6';
 
@@ -21,15 +22,22 @@ import {
 } from '~/utils';
 import { PRESETS } from '~/utils/presets';
 
+/** A turn takes minutes, so a second tap this soon was not meant. */
+const DOUBLE_TAP_MS = 500;
+
 export function Page() {
   const { t } = useTranslation();
 
-  const [gameState, _setGameState] = useLocalStorage<GameState>('gameState', null);
+  const [gameState, _setGameState, isGameStored] = useLocalStorage<GameState>('gameState', null);
   const [previousGameState, setPreviousState] = useLocalStorage<GameState>('previousState', null);
   const [preset, setPreset] = useLocalStorage<string[]>('deckPreset', null);
   const [difficulty, setDifficulty] = useLocalStorage<string>('difficulty', 'normal');
 
+  const lastMoveAt = useRef(-Infinity);
+
   const setGameState = (newGameState: GameState) => {
+    if (performance.now() - lastMoveAt.current < DOUBLE_TAP_MS) return;
+    lastMoveAt.current = performance.now();
     setPreviousState(gameState);
     _setGameState(newGameState);
   };
@@ -75,6 +83,11 @@ export function Page() {
             {t('title')}
           </Heading>
           <Text>{t('description')}</Text>
+          {!isGameStored && (
+            <Text role="status" textAlign="center" fontWeight="bold">
+              {t('not_stored')}
+            </Text>
+          )}
           {gameState ? (
             <Stack justifyContent="center" textAlign="center">
               <Stack gap="0.5">

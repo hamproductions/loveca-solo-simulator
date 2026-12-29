@@ -45,6 +45,7 @@
   "current_deck": "現在のデッキ",
   "live_score": "ライブスコア",
   "undo": "やり直す",
+  "not_stored": "ブラウザにゲームを保存できませんでした。このページを閉じると消えます。",
   "deck_info": "デッキ詳細",
   "score_table": "スコア表"
 }

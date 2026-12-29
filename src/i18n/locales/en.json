@@ -45,6 +45,7 @@
   "current_deck": "Current Deck",
   "live_score": "Live Score",
   "undo": "Undo",
+  "not_stored": "Your browser could not store the game. It will be gone when you close this page.",
   "deck_info": "Deck Info",
   "score_table": "Score Table"
 }
